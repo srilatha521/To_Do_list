@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>To-Do List Web App</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+margin:0;
+padding:0;
+color:white;
+}
+
+header{
+text-align:center;
+padding:20px;
+font-size:28px;
+font-weight:bold;
+background:#f5f5f5;
+color:black;
+}
+
+.container{
+display:flex;
+gap:30px;
+padding:40px;
+}
+
+/* Form Section */
+
+.form-box{
+background:white;
+color:black;
+padding:25px;
+border-radius:8px;
+width:300px;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:5px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#218838;
+}
+
+/* Task Section */
+
+.task-section{
+flex:1;
+}
+
+.task-section h2{
+border-bottom:2px solid white;
+padding-bottom:5px;
+}
+
+.task{
+background:#f4f4f4;
+color:black;
+padding:15px;
+border-radius:6px;
+margin-top:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.task-info{
+max-width:70%;
+}
+
+.task-buttons button{
+width:auto;
+margin-left:5px;
+padding:6px 10px;
+font-size:14px;
+}
+
+.complete{
+background:#007bff;
+}
+
+.delete{
+background:#dc3545;
+}
+
+.time{
+font-size:12px;
+color:gray;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>To-Do List Web App</header>
+
+<div class="container">
+
+<!-- Task Form -->
+
+<div class="form-box">
+
+<h3>Add Task</h3>
+
+<input type="text" id="title" placeholder="Task Title" required>
+
+<textarea id="description" placeholder="Task Description"></textarea>
+
+<button onclick="addTask()">Save</button>
+
+</div>
+
+<!-- Task Lists -->
+
+<div class="task-section">
+
+<h2>Pending Tasks</h2>
+<div id="pendingTasks"></div>
+
+<h2 style="margin-top:30px;">Completed Tasks</h2>
+<div id="completedTasks"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function addTask(){
+
+let title=document.getElementById("title").value;
+let description=document.getElementById("description").value;
+
+if(title===""){
+alert("Please enter task title");
+return;
+}
+
+let time=new Date().toLocaleString();
+
+let task=document.createElement("div");
+task.className="task";
+
+task.innerHTML=`
+<div class="task-info">
+<b>${title}</b><br>
+${description}<br>
+<span class="time">Added: ${time}</span>
+</div>
+
+<div class="task-buttons">
+<button class="complete" onclick="completeTask(this)">Complete</button>
+<button class="delete" onclick="deleteTask(this)">X</button>
+</div>
+`;
+
+document.getElementById("pendingTasks").appendChild(task);
+
+document.getElementById("title").value="";
+document.getElementById("description").value="";
+}
+
+function completeTask(button){
+
+let task=button.parentElement.parentElement;
+
+button.remove();
+
+document.getElementById("completedTasks").appendChild(task);
+
+}
+
+function deleteTask(button){
+
+let task=button.parentElement.parentElement;
+task.remove();
+
+}
+
+</script>
+
+</body>
+</html>
